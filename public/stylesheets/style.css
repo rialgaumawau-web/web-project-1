@@ -1,40 +1,92 @@
-body{
-    background-color:#f4f8fb;
+/* style.css - Real Lab shared styles (Role 3: UI) */
+
+:root {
+    --rl-primary: #1565c0;
+    --rl-primary-dark: #0d47a1;
+    --rl-accent: #2e9e6b;
+    --rl-dark: #0f1f33;
+    --rl-bg: #f4f8fb;
+    --rl-text: #1d2b3a;
 }
 
-.hero{
-    padding:80px;
-    text-align:center;
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--rl-bg);
+    color: var(--rl-text);
 }
 
-.logo-image{
-    width:220px;
-    height:220px;
+h1, h2, h3 { font-weight: 700; }
+.display-4 { font-weight: 700; }
 
-    border-radius:50%;
+/* ---------- Navbar ---------- */
+.rl-navbar {
+    background: linear-gradient(90deg, var(--rl-dark), var(--rl-primary-dark));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+.rl-nav-logo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.rl-navbar .nav-link { color: rgba(255, 255, 255, .8); font-weight: 500; border-radius: 6px; padding: .5rem .9rem; }
+.rl-navbar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.rl-navbar .nav-link.active { color: #fff; background: rgba(255, 255, 255, .18); }
 
-    object-fit:cover;
+/* ---------- Hero (home page) ---------- */
+.hero {
+    padding: 80px 20px 70px;
+    text-align: center;
+    background: linear-gradient(180deg, #e3effb 0%, var(--rl-bg) 100%);
+}
+.logo-image {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 8px 24px rgba(21, 101, 192, .3);
+}
+.hero .lead { max-width: 640px; margin: 0 auto; color: #4a5b6c; }
+
+/* ---------- Feature cards ---------- */
+.feature-card {
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(15, 31, 51, .08);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(15, 31, 51, .14); }
+.feature-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #e3effb; color: var(--rl-primary); font-size: 1.6rem;
 }
 
-.logo{
-    width:120px;
-    height:120px;
+/* ---------- Page title strip ---------- */
+.page-header { padding: 2.5rem 0 1rem; }
+.page-header p { color: #5b6b7b; margin-bottom: 0; }
 
-    border-radius:50%;
-
-    background-color:#007bff;
-
-    color:white;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    margin:0 auto 20px auto;
-
-    font-size:40px;
-
-    font-weight:bold;
+/* ---------- Forms ---------- */
+.form-card { border: 0; border-radius: 14px; box-shadow: 0 2px 12px rgba(15, 31, 51, .08); }
+.form-label { font-weight: 600; }
+.form-control, .form-select { padding: .65rem .85rem; border-radius: 8px; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--rl-primary);
+    box-shadow: 0 0 0 .2rem rgba(21, 101, 192, .18);
 }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: 8px; font-weight: 600; }
+.btn-primary { background-color: var(--rl-primary); border-color: var(--rl-primary); }
+.btn-primary:hover { background-color: var(--rl-primary-dark); border-color: var(--rl-primary-dark); }
+.btn-success { background-color: var(--rl-accent); border-color: var(--rl-accent); }
+
+/* ---------- Tables ---------- */
+.table-card { border: 0; border-radius: 14px; box-shadow: 0 2px 12px rgba(15, 31, 51, .08); overflow: hidden; }
+.table-card .table { margin-bottom: 0; }
+.table-card thead th { background: var(--rl-dark); color: #fff; font-weight: 600; border: 0; padding: .9rem 1rem; }
+.table-card tbody td { padding: .85rem 1rem; vertical-align: middle; }
+.empty-state { padding: 3rem 1rem; text-align: center; color: #6b7b8b; }
+.empty-state i { font-size: 2.5rem; display: block; margin-bottom: .5rem; color: #a9bccf; }
+
+/* ---------- Result box ---------- */
+.result-box { border-radius: 14px; border-left: 6px solid var(--rl-accent); }
+
+/* ---------- Footer ---------- */
+.rl-footer { background: var(--rl-dark); color: #fff; }
+.rl-footer-link { color: rgba(255, 255, 255, .8); text-decoration: none; }
+.rl-footer-link:hover { color: #fff; text-decoration: underline; }
