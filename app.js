@@ -1,3 +1,5 @@
+// Makes errors thrown inside async routes (e.g. a bad profile id) go to the error page instead of crashing the server
+require('express-async-errors');
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');

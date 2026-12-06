@@ -1,5 +1,4 @@
-const Profile = require('../models/Profile');
-
+const Profile = require('../models/profile');
 var express = require('express');
 var router = express.Router();
 
