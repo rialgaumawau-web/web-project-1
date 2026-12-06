@@ -1,25 +1,21 @@
+// Makes errors thrown inside async routes (e.g. a bad profile id) go to the error page instead of crashing the server
+require('express-async-errors');
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-<<<<<<< HEAD
-=======
 require('dotenv').config();
 
 const connectDB = require('./config/database');
->>>>>>> a9f6f3a
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
 var app = express();
 
-<<<<<<< HEAD
-=======
 connectDB();
 
->>>>>>> a9f6f3a
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
