@@ -1,23 +1,29 @@
 <<<<<<< HEAD
-const Profile = require('../models/Profile');
-
-var express = require('express');
-var router = express.Router();
-
-/* Home */
-=======
 /*index finished for routes*/
 var express = require('express');
 var router = express.Router();
 
 let profiles = [];
 
->>>>>>> e17046df1e084976044f2e5de752fb917d20176d
+=======
+const Profile = require('../models/Profile');
+
+var express = require('express');
+var router = express.Router();
+
+/* Home */
+>>>>>>> a9f6f3a
 router.get('/', function(req, res) {
     res.render('index');
 });
 
 <<<<<<< HEAD
+router.get('/calculator', function(req, res) {
+    res.render('calculator', { result: null });
+});
+
+router.post('/calculator', function(req, res) {
+=======
 /* Calculator Page */
 router.get('/calculator', function(req, res) {
 
@@ -29,19 +35,31 @@ router.get('/calculator', function(req, res) {
 
 /* Save Profile */
 router.post('/calculator', async function(req, res) {
-=======
-router.get('/calculator', function(req, res) {
-    res.render('calculator', { result: null });
-});
-
-router.post('/calculator', function(req, res) {
->>>>>>> e17046df1e084976044f2e5de752fb917d20176d
+>>>>>>> a9f6f3a
 
     const name = req.body.name;
     const weight = parseFloat(req.body.weight);
     const goal = req.body.goal;
 
 <<<<<<< HEAD
+    let calories = Math.round(weight * 30);
+
+    profiles.push({
+        name: name,
+        goal: goal,
+        calories: calories
+    });
+
+    res.render('calculator', {
+        result: calories
+    });
+});
+
+router.get('/dashboard', function(req, res) {
+    res.render('dashboard', {
+        profiles: profiles
+    });
+=======
     const calories = Math.round(weight * 30);
 
     await Profile.create({
@@ -126,25 +144,7 @@ router.post('/delete/:id', async function(req, res) {
 
     res.redirect('/dashboard');
 
-=======
-    let calories = Math.round(weight * 30);
-
-    profiles.push({
-        name: name,
-        goal: goal,
-        calories: calories
-    });
-
-    res.render('calculator', {
-        result: calories
-    });
-});
-
-router.get('/dashboard', function(req, res) {
-    res.render('dashboard', {
-        profiles: profiles
-    });
->>>>>>> e17046df1e084976044f2e5de752fb917d20176d
+>>>>>>> a9f6f3a
 });
 
 module.exports = router;

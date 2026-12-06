@@ -4,11 +4,11 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 <<<<<<< HEAD
+=======
 require('dotenv').config();
 
 const connectDB = require('./config/database');
-=======
->>>>>>> e17046df1e084976044f2e5de752fb917d20176d
+>>>>>>> a9f6f3a
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -16,10 +16,10 @@ var usersRouter = require('./routes/users');
 var app = express();
 
 <<<<<<< HEAD
+=======
 connectDB();
 
-=======
->>>>>>> e17046df1e084976044f2e5de752fb917d20176d
+>>>>>>> a9f6f3a
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
