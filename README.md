@@ -1,8 +1,8 @@
 # Real Lab – Fitness & Calorie Tracking Platform
 
 **Course:** INFR3120 – Web Application Development (Ontario Tech University)
-**Live site (Render):** `https://<your-app-name>.onrender.com` *(replace after deploying)*
-**GitHub repository:** `<paste repo link here>`
+**Live site (Render):**
+**GitHub repository:** https://github.com/rialgaumawau-web/web-project-1.git
 
 Real Lab is a web application that helps users estimate their daily calorie needs, choose a fitness goal, and manage all of their fitness profiles (create, view, edit and delete) in one dashboard.
 
@@ -85,7 +85,7 @@ cp .env.example .env        # on Windows: copy .env.example .env
 npm start
 ```
 
-Open **http://localhost:3000** in your browser. The terminal should print `MongoDB Connected`.
+I open **http://localhost:3000** in my browser and the terminal should print `MongoDB Connected`.
 
 ### Environment variables
 
@@ -127,3 +127,4 @@ All manual test cases (Create, Read, Update, Delete, login/logout, UI and respon
 
 - Logo generated with AI.
 - [Bootstrap](https://getbootstrap.com/), [Bootstrap Icons](https://icons.getbootstrap.com/) and [Google Fonts (Inter)](https://fonts.google.com/specimen/Inter) via CDN.
+- Code used from Class
