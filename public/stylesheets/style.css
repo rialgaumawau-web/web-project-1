@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+/*style.css finished*/
+>>>>>>> e17046df1e084976044f2e5de752fb917d20176d
 body{
     background-color:#f4f8fb;
 }
@@ -7,6 +11,10 @@ body{
     text-align:center;
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> e17046df1e084976044f2e5de752fb917d20176d
 .logo-image{
     width:220px;
     height:220px;
@@ -14,9 +22,14 @@ body{
     border-radius:50%;
 
     object-fit:cover;
+<<<<<<< HEAD
 }
 
 
+=======
+    
+}
+>>>>>>> e17046df1e084976044f2e5de752fb917d20176d
 .logo{
     width:120px;
     height:120px;
@@ -38,4 +51,8 @@ body{
     font-size:40px;
 
     font-weight:bold;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> e17046df1e084976044f2e5de752fb917d20176d

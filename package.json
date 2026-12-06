@@ -8,11 +8,17 @@
   "dependencies": {
     "cookie-parser": "~1.4.4",
     "debug": "~2.6.9",
+<<<<<<< HEAD
     "dotenv": "^18.0.10",
     "ejs": "~2.6.1",
     "express": "~4.16.1",
     "http-errors": "~1.6.3",
     "mongoose": "^9.13.2",
+=======
+    "ejs": "~2.6.1",
+    "express": "~4.16.1",
+    "http-errors": "~1.6.3",
+>>>>>>> e17046df1e084976044f2e5de752fb917d20176d
     "morgan": "~1.9.1"
   }
 }
