@@ -59,7 +59,6 @@ web-project-1/
 │   ├── images/             # logo
 │   └── stylesheets/style.css
 ├── .env.example            # template for the .env file
-├── render.yaml             # optional Render Blueprint
 ├── TESTING.md              # test cases and results
 ├── package.json
 └── README.md
