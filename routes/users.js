@@ -1,13 +1,64 @@
-<<<<<<< HEAD
-//users.js finished
-=======
->>>>>>> a9f6f3a
+const Profile = require('../models/Profile');
+
 var express = require('express');
 var router = express.Router();
 
-/* GET users listing. */
-router.get('/', function(req, res, next) {
-  res.send('respond with a resource');
+/* Home */
+router.get('/', function(req, res) {
+    res.render('index');
+});
+
+/* Calculator Page */
+router.get('/calculator', function(req, res) {
+    res.render('calculator', { result: null });
+});
+
+/* Save Profile */
+router.post('/calculator', async function(req, res) {
+    const name = req.body.name;
+    const weight = parseFloat(req.body.weight);
+    const goal = req.body.goal;
+    const calories = Math.round(weight * 30);
+
+    await Profile.create({ name, weight, goal, calories });
+
+    res.render('calculator', { result: calories });
+});
+
+/* Dashboard */
+router.get('/dashboard', async function(req, res) {
+    const profiles = await Profile.find();
+    res.render('dashboard', { profiles });
+});
+
+/* Edit Profile Page */
+router.get('/edit/:id', async function(req, res) {
+    const profile = await Profile.findById(req.params.id);
+    res.render('edit', { profile });
+});
+
+/* Update Profile */
+router.post('/edit/:id', async function(req, res) {
+    await Profile.findByIdAndUpdate(req.params.id, {
+        name: req.body.name,
+        weight: req.body.weight,
+        goal: req.body.goal,
+        calories: Math.round(req.body.weight * 30)
+    });
+
+    res.redirect('/dashboard');
+});
+
+/* Delete Confirmation */
+router.get('/delete/:id', async function(req, res) {
+    const profile = await Profile.findById(req.params.id);
+    res.render('delete', { profile });
+});
+
+/* Delete Profile */
+router.post('/delete/:id', async function(req, res) {
+    await Profile.findByIdAndDelete(req.params.id);
+    res.redirect('/dashboard');
 });
 
 module.exports = router;
