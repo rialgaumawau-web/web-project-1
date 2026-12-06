@@ -1,87 +1,69 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Calculator</title>
+<!-- Calculator page: uses shared header/footer partials. Form fields/names unchanged (POST /calculator) -->
+<%- include('partials/header', { title: 'Calculator', active: 'calculator' }) %>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-</head>
+<div class="container">
 
-<body>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-
-    <div class="container">
-
-        <a class="navbar-brand" href="/">Real Lab</a>
-
-        <div>
-            <a class="nav-link d-inline text-white me-3" href="/">Home</a>
-            <a class="nav-link d-inline text-white me-3" href="/calculator">Calculator</a>
-            <a class="nav-link d-inline text-white" href="/dashboard">Dashboard</a>
-        </div>
-
+    <div class="page-header">
+        <h1>Calorie Calculator</h1>
+        <p>Fill in the form to create a fitness profile and estimate your daily calories.</p>
     </div>
 
-</nav>
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card form-card">
+                <div class="card-body p-4">
 
-<div class="container mt-5">
+                    <form method="POST" action="/calculator">
 
-    <h1>Calorie Calculator</h1>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" id="name" name="name" class="form-control"
+                                   placeholder="e.g. Alex" required>
+                        </div>
 
-    <form method="POST" action="/calculator">
+                        <div class="mb-3">
+                            <label for="weight" class="form-label">Weight (kg)</label>
+                            <input type="number" id="weight" name="weight" class="form-control"
+                                   placeholder="e.g. 70" min="1" step="any" required>
+                        </div>
 
-        <div class="mb-3">
-            <label>Name</label>
-            <input type="text"
-                   name="name"
-                   class="form-control"
-                   required>
+                        <div class="mb-4">
+                            <label for="goal" class="form-label">Goal</label>
+                            <select id="goal" name="goal" class="form-select">
+                                <option>Weight Loss</option>
+                                <option>Maintain Weight</option>
+                                <option>Weight Gain</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-calculator me-1"></i>Calculate Calories
+                        </button>
+
+                    </form>
+                </div>
+            </div>
         </div>
 
-        <div class="mb-3">
-            <label>Weight (kg)</label>
-            <input type="number"
-                   name="weight"
-                   class="form-control"
-                   required>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <% if (result) { %>
+                <div class="alert alert-success result-box p-4" role="alert">
+                    <div class="text-uppercase small fw-bold">Estimated Daily Calories</div>
+                    <div class="display-5 fw-bold"><%= result %> <span class="fs-5">kcal</span></div>
+                    <hr>
+                    <a href="/dashboard" class="btn btn-outline-success btn-sm">View in Dashboard</a>
+                </div>
+            <% } else { %>
+                <div class="card form-card">
+                    <div class="card-body p-4 text-muted">
+                        <h5 class="text-dark"><i class="bi bi-info-circle me-1"></i>How it works</h5>
+                        <p class="mb-0">Your estimate is saved as a profile and appears on the dashboard.</p>
+                    </div>
+                </div>
+            <% } %>
         </div>
-
-        <div class="mb-3">
-            <label>Goal</label>
-
-            <select name="goal"
-                    class="form-control">
-
-                <option>Weight Loss</option>
-                <option>Maintain Weight</option>
-                <option>Weight Gain</option>
-
-            </select>
-
-        </div>
-
-        <button type="submit"
-                class="btn btn-success">
-
-            Calculate Calories
-
-        </button>
-
-    </form>
-
-    <% if (result) { %>
-
-        <div class="alert alert-success mt-4">
-
-            Estimated Daily Calories:
-            <strong><%= result %></strong>
-
-        </div>
-
-    <% } %>
+    </div>
 
 </div>
 
-</body>
-</html>
+<%- include('partials/footer') %>

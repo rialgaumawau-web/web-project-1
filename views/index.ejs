@@ -1,75 +1,48 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!-- Home page: uses shared header/footer partials -->
+<%- include('partials/header', { title: 'Home', active: 'home' }) %>
 
-    <title>Real Lab</title>
+<section class="hero">
+    <img src="/images/real_labs_logo_blue.png" alt="Real Lab Logo" class="logo-image mb-4">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <link rel="stylesheet"
-          href="/stylesheets/style.css">
-
-</head>
-
-<body>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-
-    <div class="container">
-
-        <a class="navbar-brand" href="/">
-            Real Lab
-        </a>
-
-        <div>
-
-            <a class="nav-link d-inline text-white me-3"
-               href="/">
-                Home
-            </a>
-
-            <a class="nav-link d-inline text-white me-3"
-               href="/calculator">
-                Calculator
-            </a>
-
-            <a class="nav-link d-inline text-white"
-               href="/dashboard">
-                Dashboard
-            </a>
-
-        </div>
-
-    </div>
-
-</nav>
-
-<div class="hero">
-
-    <div class="logo">
-        <img src="/images/real_labs_logo_blue.png"
-             alt="Real Lab Logo"
-             class="logo-image mb-4">
-    </div>
-
-    <h1 class="display-4">
-        Real Lab
-    </h1>
+    <h1 class="display-4">Real Lab</h1>
 
     <p class="lead">
         A fitness and calorie tracking platform designed to help users
         estimate daily calorie needs and monitor health goals.
     </p>
 
-    <a href="/calculator"
-       class="btn btn-primary btn-lg mt-3">
-
-        Create Fitness Profile
-
+    <a href="/calculator" class="btn btn-primary btn-lg mt-3 px-4">
+        <i class="bi bi-plus-circle me-1"></i>Create Fitness Profile
     </a>
+    <a href="/dashboard" class="btn btn-outline-primary btn-lg mt-3 ms-2 px-4">
+        <i class="bi bi-list-ul me-1"></i>View Profiles
+    </a>
+</section>
 
+<div class="container">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card feature-card h-100 p-4">
+                <div><span class="feature-icon mb-3"><i class="bi bi-calculator"></i></span></div>
+                <h5>Calculate</h5>
+                <p class="text-muted mb-0">Enter your weight and goal to get an estimate of your daily calories.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100 p-4">
+                <div><span class="feature-icon mb-3"><i class="bi bi-bullseye"></i></span></div>
+                <h5>Set Goals</h5>
+                <p class="text-muted mb-0">Choose weight loss, maintenance or weight gain for each profile.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100 p-4">
+                <div><span class="feature-icon mb-3"><i class="bi bi-speedometer2"></i></span></div>
+                <h5>Track</h5>
+                <p class="text-muted mb-0">See every saved profile in one clean dashboard table.</p>
+            </div>
+        </div>
+    </div>
 </div>
 
-</body>
-</html>
+<%- include('partials/footer') %>
