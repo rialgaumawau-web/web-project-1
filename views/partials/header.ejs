@@ -1,0 +1,64 @@
+<!--
+  Shared header partial (Role 3).
+  Included at the top of EVERY page with the EJS include function (partials/header),
+  passing a title and an active-link name, e.g. title 'Home', active 'home'.
+  It opens <html>, <head>, <body>, the navbar and the <main> container.
+  footer.ejs closes them again.  `active` highlights the current nav link.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title + ' | Real Lab' : 'Real Lab' %></title>
+
+    <!-- Bootstrap 5 + Bootstrap Icons + Inter font (all via CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Our own styles (loaded last so they can override Bootstrap) -->
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="icon" type="image/png" href="/images/real_labs_logo_blue.png">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- ================= SHARED NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark rl-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+            <img src="/images/real_labs_logo_blue.png" alt="" class="rl-nav-logo me-2">
+            Real Lab
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav" aria-controls="mainNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link <%= typeof active !== 'undefined' && active === 'home' ? 'active' : '' %>" href="/">
+                        <i class="bi bi-house-door me-1"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= typeof active !== 'undefined' && active === 'calculator' ? 'active' : '' %>" href="/calculator">
+                        <i class="bi bi-calculator me-1"></i>Calculator
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= typeof active !== 'undefined' && active === 'dashboard' ? 'active' : '' %>" href="/dashboard">
+                        <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                    </a>
+                </li>
+                <!-- When authentication is finished, add Login / Register / Logout <li> items here.
+                     Because this is a shared partial, they will appear on every page automatically. -->
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow-1">
