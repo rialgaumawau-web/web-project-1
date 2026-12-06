@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-//users.js finished
-=======
->>>>>>> a9f6f3a
 var express = require('express');
 var router = express.Router();
 
