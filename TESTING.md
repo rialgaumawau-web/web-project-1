@@ -21,17 +21,17 @@
 
 | # | Test | Steps | Expected | Stand-in DB | Real DB |
 |---|------|-------|----------|-------------|---------|
-| 8 | **Create** | `/calculator` → Alex, 70 kg, Weight Loss → submit | Result **2100 kcal**, profile saved | ✅ | ⏳ |
-| 9 | Create – 2nd profile | Sam, 82 kg, Maintain | **2460 kcal** | ✅ | ⏳ |
-| 10 | **Read** | Open `/dashboard` | Both profiles listed with Edit/Delete buttons, "2 total" | ✅ | ⏳ |
-| 11 | Read – empty state | Dashboard with no profiles | "No profiles yet" message | ✅ | ⏳ |
-| 12 | **Update** – page | Click Edit | Form pre-filled (name, weight, goal selected) | ✅ | ⏳ |
+| 8 | **Create** | `/calculator` → Alex, 70 kg, Weight Loss → submit | Result **2100 kcal**, profile saved | ✅ | ✅ |
+| 9 | Create – 2nd profile | Sam, 82 kg, Maintain | **2460 kcal** | ✅ | ✅ |
+| 10 | **Read** | Open `/dashboard` | Both profiles listed with Edit/Delete buttons, "2 total" | ✅ | ✅ |
+| 11 | Read – empty state | Dashboard with no profiles | "No profiles yet" message | ✅ | ✅ |
+| 12 | **Update** – page | Click Edit | Form pre-filled (name, weight, goal selected) | ✅ | ✅|
 | 13 | **Update** – save | Alex → "Alexander", 80 kg, Weight Gain → Update | Redirects to dashboard, shows Alexander, **2400 kcal** | ✅ | ⏳ |
-| 14 | **Delete** – page | Click Delete | Confirmation page shows the profile name | ✅ | ⏳ |
-| 15 | **Delete** – confirm | Yes, Delete | Redirects to dashboard, profile gone, "1 total" | ✅ | ⏳ |
-| 16 | Delete – cancel | Cancel | Returns to dashboard, profile still there | ⏳ | ⏳ |
-| 17 | Data persists after server restart | Restart server, open dashboard | Profiles still there | n/a | ⏳ |
-| 18 | Form validation | Submit calculator/edit with empty fields | Browser blocks submission | ✅ | n/a |
+| 14 | **Delete** – page | Click Delete | Confirmation page shows the profile name | ✅ | ✅ |
+| 15 | **Delete** – confirm | Yes, Delete | Redirects to dashboard, profile gone, "1 total" | ✅ | ✅ |
+| 16 | Delete – cancel | Cancel | Returns to dashboard, profile still there | ✅ | ✅ |
+| 17 | Data persists after server restart | Restart server, open dashboard | Profiles still there | n/a |✅ |
+| 18 | Form validation | Submit calculator/edit with empty fields | Browser blocks submission | ✅ | ✅ |
 
 ## 3. Robustness
 
@@ -86,15 +86,15 @@ Features marked as implemented still require final test confirmation.
 
 | # | Test | Result |
 |---|------|--------|
-| D1 | Render URL opens (allow ~60 s on first load) | ⏳ |
-| D2 | Logo, CSS and icons load (no broken images) | ⏳ |
-| D3 | Home, Calculator, Dashboard pages open | ⏳ |
-| D4 | Create works on the live site | ⏳ |
-| D5 | Read / dashboard works on the live site | ⏳ |
-| D6 | Update works on the live site | ⏳ |
-| D7 | Delete works on the live site | ⏳ |
-| D8 | Data is still there after the service restarts/wakes up | ⏳ |
-| D9 | Login / logout work on the live site | ⏳ |
+| D1 | Render URL opens (allow ~60 s on first load) | ✅ |
+| D2 | Logo, CSS and icons load (no broken images) | ✅ |
+| D3 | Home, Calculator, Dashboard pages open | ✅ |
+| D4 | Create works on the live site | ✅ |
+| D5 | Read / dashboard works on the live site | ✅ |
+| D6 | Update works on the live site | ✅ |
+| D7 | Delete works on the live site | ✅ |
+| D8 | Data is still there after the service restarts/wakes up | ✅ |
+| D9 | Login / logout work on the live site | ✅ |
 
 ## 6. Problems found and fixed during testing
 
