@@ -1,7 +1,7 @@
 # Real Lab – Fitness & Calorie Tracking Platform
 
 **Course:** INFR3120 – Web Application Development (Ontario Tech University)
-**Live site (Render):**
+**Live site (Render):** https://web-project-1-part2.onrender.com
 **GitHub repository:** https://github.com/rialgaumawau-web/web-project-1.git
 
 Real Lab is a web application that helps users estimate their daily calorie needs, choose a fitness goal, and manage all of their fitness profiles (create, view, edit and delete) in one dashboard.
