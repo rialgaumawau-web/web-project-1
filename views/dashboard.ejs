@@ -1,4 +1,4 @@
-<!-- Dashboard page: shared header/footer partials. Receives `profiles` (from MongoDB) via routes/index.js -->
+<!-- Dashboard page -->
 <%- include('partials/header', { title: 'Dashboard', active: 'dashboard' }) %>
 
 <div class="container">
@@ -8,7 +8,9 @@
             <h1>Fitness Profiles</h1>
             <p>All saved profiles (<%= profiles.length %> total).</p>
         </div>
-        <a href="/calculator" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>New Profile</a>
+        <a href="/calculator" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i>New Profile
+        </a>
     </div>
 
     <div class="card table-card">
@@ -23,33 +25,59 @@
                         <th scope="col" class="text-end">Actions</th>
                     </tr>
                 </thead>
+
                 <tbody>
+
                     <% if (profiles.length === 0) { %>
                         <tr>
                             <td colspan="5">
                                 <div class="empty-state">
                                     <i class="bi bi-inbox"></i>
-                                    No profiles yet. <a href="/calculator">Create your first one</a>.
+                                    No profiles yet.
+                                    <a href="/calculator">Create your first one</a>.
                                 </div>
                             </td>
                         </tr>
                     <% } %>
+
                     <% profiles.forEach(function(profile, i) { %>
                         <tr>
                             <td><%= i + 1 %></td>
                             <td><%= profile.name %></td>
-                            <td><span class="badge text-bg-primary"><%= profile.goal %></span></td>
+
+                            <td>
+                                <span class="badge text-bg-primary">
+                                    <%= profile.goal %>
+                                </span>
+                            </td>
+
                             <td><%= profile.calories %> kcal</td>
+
                             <td class="text-end text-nowrap">
-                                <a href="/edit/<%= profile._id %>" class="btn btn-warning btn-sm">
-                                    <i class="bi bi-pencil-square me-1"></i>Edit
-                                </a>
-                                <a href="/delete/<%= profile._id %>" class="btn btn-danger btn-sm">
-                                    <i class="bi bi-trash me-1"></i>Delete
-                                </a>
+
+                                <!-- Only logged-in users can manage profiles -->
+                                <% if (typeof userId !== 'undefined' && userId) { %>
+
+                                    <a href="/edit/<%= profile._id %>" class="btn btn-warning btn-sm">
+                                        <i class="bi bi-pencil-square me-1"></i>Edit
+                                    </a>
+
+                                    <a href="/delete/<%= profile._id %>" class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash me-1"></i>Delete
+                                    </a>
+
+                                <% } else { %>
+
+                                    <a href="/login" class="btn btn-outline-primary btn-sm">
+                                        Login to manage
+                                    </a>
+
+                                <% } %>
+
                             </td>
                         </tr>
                     <% }) %>
+
                 </tbody>
             </table>
         </div>

@@ -1,4 +1,5 @@
 const Profile = require('../models/profile');
+const requireAuth = require('../middleware/auth');
 var express = require('express');
 var router = express.Router();
 
@@ -9,11 +10,9 @@ router.get('/', function(req, res) {
 
 /* Calculator Page */
 router.get('/calculator', function(req, res) {
-
     res.render('calculator', {
         result: null
     });
-
 });
 
 /* Save Profile */
@@ -26,18 +25,14 @@ router.post('/calculator', async function(req, res) {
     const calories = Math.round(weight * 30);
 
     await Profile.create({
-
         name,
         weight,
         goal,
         calories
-
     });
 
     res.render('calculator', {
-
         result: calories
-
     });
 
 });
@@ -48,17 +43,15 @@ router.get('/dashboard', async function(req, res) {
     const profiles = await Profile.find();
 
     res.render('dashboard', {
-
         profiles
-
     });
 
 });
-/* Edit Profile Page */
-router.get('/edit/:id', async function(req, res) {
 
-    const profile =
-        await Profile.findById(req.params.id);
+/* Protected Edit Profile Page */
+router.get('/edit/:id', requireAuth, async function(req, res) {
+
+    const profile = await Profile.findById(req.params.id);
 
     res.render('edit', {
         profile
@@ -66,31 +59,27 @@ router.get('/edit/:id', async function(req, res) {
 
 });
 
-/* Update Profile */
-router.post('/edit/:id', async function(req, res) {
+/* Protected Update Profile */
+router.post('/edit/:id', requireAuth, async function(req, res) {
 
     await Profile.findByIdAndUpdate(
-
         req.params.id,
-
         {
             name: req.body.name,
             weight: req.body.weight,
             goal: req.body.goal,
             calories: Math.round(req.body.weight * 30)
         }
-
     );
 
     res.redirect('/dashboard');
 
 });
 
-/* Delete Confirmation */
-router.get('/delete/:id', async function(req, res) {
+/* Protected Delete Confirmation */
+router.get('/delete/:id', requireAuth, async function(req, res) {
 
-    const profile =
-        await Profile.findById(req.params.id);
+    const profile = await Profile.findById(req.params.id);
 
     res.render('delete', {
         profile
@@ -98,12 +87,10 @@ router.get('/delete/:id', async function(req, res) {
 
 });
 
-/* Delete Profile */
-router.post('/delete/:id', async function(req, res) {
+/* Protected Delete Profile */
+router.post('/delete/:id', requireAuth, async function(req, res) {
 
-    await Profile.findByIdAndDelete(
-        req.params.id
-    );
+    await Profile.findByIdAndDelete(req.params.id);
 
     res.redirect('/dashboard');
 
