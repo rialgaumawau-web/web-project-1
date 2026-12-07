@@ -41,10 +41,46 @@
 
 ## 4. Authentication (when finished)
 
-| # | Test | Expected | Result |
-|---|------|----------|--------|
-| 20 | Register / Login | User can create an account and log in | ⏳ |
-| 21 | Logout | User logged out; protected pages redirect to login | ⏳ |
+## 4. Authentication and Security
+
+**Tester:** Role 1 (Authentication and Security)
+
+**Testing environment:** Local application using a temporary MongoDB database.
+
+| # | Test | Result |
+|---|---|---|
+| A1 | User registration | Pass |
+| A2 | Login with correct password | Pass |
+| A3 | Login with incorrect password | Pass |
+| A4 | Logout | Pass |
+| A5 | Password hashing | Pass |
+| A6 | Session management | Pass |
+| A7 | Protected edit and delete routes | Implemented |
+| A8 | Login and logout navigation | Implemented |
+| A9 | Login rate limiting | Pass |
+| A10 | CSRF protection | Pass |
+| A11 | JavaScript syntax checks | Pass |
+| A12 | Security audit | 0 vulnerabilities reported |
+| A13 | Duplicate email prevention | Implemented |
+| A14 | Password confirmation | Implemented |
+| A15 | Cloud database testing | Pending |
+
+### Security Features
+
+- Passwords are hashed using bcrypt.
+- Sessions keep users logged in.
+- Guests cannot edit or delete profiles.
+- Login attempts are limited to 10 every 15 minutes.
+- CSRF protection prevents unauthorized form submissions.
+- Database credentials are stored in environment variables.
+
+### Limitations
+
+Testing was completed using a temporary MongoDB database. Testing with the team's cloud database is still pending.
+
+Currently, logged-in users can edit or delete any profile. Individual profile ownership has not been added.
+
+Features marked as implemented still require final test confirmation.
 
 ## 5. Deployed (Render) checklist
 
