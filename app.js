@@ -17,6 +17,7 @@ const connectDB = require('./config/database');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var authRouter = require('./routes/auth');
+const csrfProtection = require('./middleware/csrf');
 
 var app = express();
 
@@ -64,6 +65,7 @@ app.use(function(req, res, next) {
     res.locals.userName = req.session.userName || null;
     next();
 });
+app.use(csrfProtection);
 
 app.use('/', authRouter);
 app.use('/', indexRouter);

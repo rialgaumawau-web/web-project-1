@@ -2,6 +2,15 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const { rateLimit } = require('express-rate-limit');
+
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: 'Too many login attempts. Please try again in 15 minutes.'
+});
 
 // Display registration page
 router.get('/register', function(req, res) {
@@ -71,7 +80,7 @@ router.get('/login', function(req, res) {
 });
 
 // Login an existing user
-router.post('/login', async function(req, res, next) {
+router.post('/login', loginLimiter, async function(req, res, next) {
 
     const { email, password } = req.body;
 
